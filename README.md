@@ -3,23 +3,23 @@
 
 [![Rust](https://img.shields.io/badge/Toolchain-Pure%20Rust-DEA584?style=for-the-badge&logo=rust&logoColor=black)](https://github.com/STS78721)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%2F%20Steam%20Deck-0078D6?style=for-the-badge)](https://github.com/STS78721)
-[![Vulkan](https://img.shields.io/badge/Vulkan-1.3%20%2F%201.4%20Native-AC162C?style=for-the-badge&logo=vulkan&logoColor=white)](https://www.vulkan.org/)
+[![Vulkan](https://img.shields.io/badge/Vulkan-1.3%20%2F%201.4%20Fast--Path-AC162C?style=for-the-badge&logo=vulkan&logoColor=white)](https://www.vulkan.org/)
 [![NVIDIA](https://img.shields.io/badge/NVIDIA-DLSS%20%7C%20DLSS--NR%20%7C%20MFG%20%7C%20Reflex-76b900?style=for-the-badge&logo=nvidia&logoColor=white)](https://developer.nvidia.com/)
 
-Welcome! I build **ahead-of-time (AOT) static game recompilations**, **Pure-Rust ARM64 lifters & offline Ampere/Maxwell SM86-to-SPIR-V SSA shader compilers**, **native Vulkan 1.3/1.4 NVN & NVN 2 backends**, **neural rendering pipelines (DLSS-NR, DLSS 4.5, Multi-Frame Generation 2×–6×)**, and **native Windows Setup Wizards & Linux/Steam Deck AppImages** — zero emulation, zero game files included.
+Welcome! I build **ahead-of-time (AOT) static game recompilations**, **Pure-Rust ARM64 lifters & offline Ampere/Maxwell SM86-to-SPIR-V SSA shader compilers**, **native Vulkan 1.4 / 1.3 NVN & NVN 2 backends** (`hostImageCopy`, `maintenance5/6`, `indexTypeUint8`), **neural rendering pipelines (DLSS-NR, DLSS 4.5, Multi-Frame Generation 2×–6×)**, and **native Windows Setup Wizards & Linux/Steam Deck AppImages** — zero emulation, zero game files included.
 
 ---
 
 ## ⚡ SteelTemple Pure-Rust Static Recompilation Portfolio
 
-Every release below runs natively from the player's own legally dumped copy, featuring custom themed **F1 menus**, **SteelTemple launchers**, **native MSVC Setup Wizards**, and **zero Python / zero .NET** Pure-Rust toolchains (`st-recomp` + `st-sm86-spirv` SSA optimizer):
+Every release below runs natively from the player's own legally dumped copy, featuring custom themed **F1 menus**, **SteelTemple launchers**, **native MSVC Setup Wizards**, **universal SSE4.2 (`x86-64-v2`) / auto-AVX2 (`x86-64-v3`) CPU builds**, and **zero Python / zero .NET** Pure-Rust toolchains (`st-recomp` + `st-sm86-spirv` SSA optimizer):
 
 | Project | Target Title | Latest Release | Platforms | Highlights |
 | :--- | :--- | :---: | :---: | :--- |
-| **🏎️ [MKW-THWOMP](https://github.com/STS78721/MKW-THWOMP)** | *Mario Kart World* (Switch 2) | **`0.3.1`** | Windows | Locked 60 fps races, 2P–4P split-screen DLSS & 2×–6× DLSS-G, Pure-Rust offline SM86+SSA & BDA compute-mesh `.cs.spv` compiler (11,604 shaders in ~6.5s), RTX 50-series stability & AMD 26.11.2 auto fallback. |
-| **📖 [YATMB](https://github.com/STS78721/YATMB)** | *Yoshi and the Mysterious Book* (Switch 2) | **`0.3.4`** | Windows · Linux / Steam Deck | 100% Pure-Rust pipeline + SSA Wave32/Wave64 shader compiler, native `x86_64` Steam Runtime 3 AppImage, Linux/UMA shadow diff-sync fix, Storybook F1 menu, 5.1 surround audio & FFmpeg H.264 movies. |
+| **🏎️ [MKW-THWOMP](https://github.com/STS78721/MKW-THWOMP)** | *Mario Kart World* (Switch 2) | **`0.3.2`** | Windows | Automatic **Vulkan 1.4 fast-path** (`hostImageCopy` uploads/readbacks, `maintenance5/6` — cutting race upload spikes up to **69%**), universal SSE4.2/auto-AVX2 CPU support, locked 60 fps races, 2P–4P split-screen DLSS & 2×–6× DLSS-G, Pure-Rust offline SM86+SSA & BDA compute-mesh `.cs.spv` compiler (11,604 shaders in ~6.5s), and AMD 26.11.2 auto fallback. |
+| **📖 [YATMB](https://github.com/STS78721/YATMB)** | *Yoshi and the Mysterious Book* (Switch 2) | **`0.3.5`** | Windows · Linux / Steam Deck | Automatic **Vulkan 1.4 fast-path** (`hostImageCopy` direct uploads/readbacks, `maintenance5/6`, `indexTypeUint8`), universal SSE4.2/auto-AVX2 CPU support, 100% Pure-Rust pipeline + SSA Wave32/Wave64 shader compiler, native `x86_64` Steam Runtime 3 AppImage, Linux/UMA shadow diff-sync fix, Storybook F1 menu, 5.1 surround audio & FFmpeg H.264 movies. |
 | **🗡️ [SkywardTears](https://github.com/STS78721/SkywardTears)** | *Zelda: Tears of the Kingdom — NS2 Edition* | **`0.2.0`** | Windows | Pure-Rust Switch 2 Edition recompilation with offline SM86 SPIR-V pipeline, native launcher, DLSS/FSR/FrameGen, and native Setup Wizard. |
-| **🍃 [WildWinds](https://github.com/STS78721/WildWinds)** | *Zelda: Breath of the Wild — NS2 Edition* | **`0.1.1`** | Windows | Pure-Rust Switch 2 Edition (`1.9.0`) static recompilation with decoupled locked 60 fps pacing, race-free `2×`–`6×` Frame Generation, zero-flicker menu transitions, Sheikah Slate F1 menu & offline Rust shader compiler. |
+| **🍃 [WildWinds](https://github.com/STS78721/WildWinds)** | *Zelda: Breath of the Wild — NS2 Edition* | **`0.1.2`** | Windows | Automatic **Vulkan 1.4 fast-path** (`hostImageCopy` uploads/readbacks, `maintenance5/6`, `indexTypeUint8` — cutting Hyrule world-load spikes by **51%**), universal SSE4.2/auto-AVX2 CPU support, decoupled locked 60 fps pacing, race-free `2×`–`6×` Frame Generation, zero-flicker menu transitions, Sheikah Slate F1 menu & offline Rust shader compiler. |
 | **🍌 [dkb-BANANAS](https://github.com/STS78721/dkb-BANANAS)** | *Donkey Kong Bananza* (Switch 2) | **`0.3.0`** | Windows | Pure-Rust pipeline with custom DKB-themed F1 menu, fast offline SM86 shader compilation, high-FPS Vulkan rendering, and native launcher/updater. |
 | **🛰️ [ORBIT](https://github.com/STS78721/ORBIT)** | *Orbitals* (Switch 2) | **`0.3.0`** | Windows | Pure-Rust SM86 pipeline, native launcher & auto-updater, 2-player local co-op, and custom themed F1 menu. |
 | **🦊 [SUNHOUND](https://github.com/STS78721/SUNHOUND)** | *Star Fox* (Switch 2) | **`0.3.0`** | Windows | Pure-Rust SM86 pipeline, native launcher & auto-updater, high-FPS Vulkan rendering, and custom themed F1 menu. |
@@ -63,8 +63,8 @@ A high-performance native PC port of *The Legend of Zelda: Tears of the Kingdom*
 
 | Domain | Technologies & Architecture |
 | :--- | :--- |
-| **Core Languages** | **Rust** (AOT ARM64 lifter, SM86->SPIR-V compiler & SSA optimizer, RomFS/NUP packer, native launchers), **C / C++20**, ARM64 & x86-64 Assembly |
-| **Graphics & Shaders** | **Vulkan 1.3 / 1.4**, Direct SPIR-V Binary Emission & SSA Optimization (`mem2reg`, CFG folding, DCE), NVN & NVN 2 Host Translation, Mesh Shaders, Sparse Residency |
+| **Core Languages** | **Rust** (AOT ARM64 lifter, SM86->SPIR-V compiler & SSA optimizer, RomFS/NUP packer, native launchers), **C / C++20**, ARM64 & x86-64 Assembly (`x86-64-v2` SSE4.2 + automatic `x86-64-v3` AVX2) |
+| **Graphics & Shaders** | **Vulkan 1.4 / 1.3 Auto Fast-Path** (`hostImageCopy` uploads/readbacks, `maintenance5/6`, `indexTypeUint8`, `dynamicRenderingLocalRead`), Direct SPIR-V Binary Emission & SSA Optimization (`mem2reg`, CFG folding, DCE), NVN & NVN 2 Host Translation, Mesh Shaders, Sparse Residency |
 | **Neural AI & Upscaling** | NVIDIA Streamline / NGX (DLSS 4.5, DLSS-NR Preset B, DLSS-G 2×–6×, Reflex), AMD FidelityFX (FSR 3.1 / 4, Anti-Lag 2), Intel XeSS 2.0+ (XMX/DP4a, XeFG, XeLL) |
 | **Packaging & Portability** | Native MSVC `/MT` + `/GUARD:CF` Setup Wizards, Linux / Steam Deck `x86_64` Steam Runtime 3 (`sniper`) AppImages, reproducible in-place auto-updaters |
 
